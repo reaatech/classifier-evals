@@ -27,7 +27,7 @@ import { createJudgeEngine } from '@reaatech/classifier-evals-judge';
 
 const judge = createJudgeEngine({
   model: 'claude-opus',
-  budgetLimit: 50.00,
+  budgetLimit: 50.0,
   maxCostPerSample: 0.05,
   concurrency: 5,
   retryCount: 3,
@@ -83,25 +83,25 @@ classifier-evals judge --dataset data.csv --consensus 3 --budget 25.00
 
 ## Prompt Templates
 
-| Template | Purpose |
-|----------|---------|
-| `classification-eval` | Evaluate if prediction matches ground truth |
-| `ambiguity-detection` | Detect if sample is ambiguous |
-| `error-categorization` | Categorize the type of error |
-| `multi-turn-eval` | Evaluate multi-turn conversation classification |
+| Template               | Purpose                                         |
+| ---------------------- | ----------------------------------------------- |
+| `classification-eval`  | Evaluate if prediction matches ground truth     |
+| `ambiguity-detection`  | Detect if sample is ambiguous                   |
+| `error-categorization` | Categorize the type of error                    |
+| `multi-turn-eval`      | Evaluate multi-turn conversation classification |
 
 ## Cost Control
 
 Default pricing per 1M tokens:
 
-| Model | Input | Output |
-|-------|-------|--------|
-| `claude-opus` | $15.00 | $75.00 |
-| `claude-sonnet` | $3.00 | $15.00 |
-| `claude-haiku` | $0.25 | $1.25 |
-| `gpt-4` | $30.00 | $60.00 |
-| `gpt-4-turbo` | $10.00 | $30.00 |
-| `gpt-3.5-turbo` | $0.50 | $1.50 |
+| Model           | Input  | Output |
+| --------------- | ------ | ------ |
+| `claude-opus`   | $15.00 | $75.00 |
+| `claude-sonnet` | $3.00  | $15.00 |
+| `claude-haiku`  | $0.25  | $1.25  |
+| `gpt-4`         | $30.00 | $60.00 |
+| `gpt-4-turbo`   | $10.00 | $30.00 |
+| `gpt-3.5-turbo` | $0.50  | $1.50  |
 
 - Set `budgetLimit` to prevent runaway costs
 - Configure `maxCostPerSample` for per-sample limits

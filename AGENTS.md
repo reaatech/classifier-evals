@@ -1,4 +1,5 @@
 ---
+
 agent_id: "classifier-evals"
 display_name: "Classifier Evals"
 version: "0.1.0"
@@ -60,14 +61,14 @@ classifier-evals/
 
 ### Tooling
 
-| Tool | Purpose |
-|------|---------|
-| **pnpm** | Package manager with workspaces (`pnpm-workspace.yaml`) |
-| **Turborepo** | Task orchestration (`turbo.json`) |
-| **Biome** | Linting + formatting (`biome.json`) |
-| **Changesets** | Versioning + CHANGELOG (`.changeset/`) |
-| **tsup** | Per-package build (dual ESM/CJS) |
-| **vitest** | Per-package test runner |
+| Tool           | Purpose                                                 |
+| -------------- | ------------------------------------------------------- |
+| **pnpm**       | Package manager with workspaces (`pnpm-workspace.yaml`) |
+| **Turborepo**  | Task orchestration (`turbo.json`)                       |
+| **Biome**      | Linting + formatting (`biome.json`)                     |
+| **Changesets** | Versioning + CHANGELOG (`.changeset/`)                  |
+| **tsup**       | Per-package build (dual ESM/CJS)                        |
+| **vitest**     | Per-package test runner                                 |
 
 ---
 
@@ -101,16 +102,16 @@ classifier-evals/
 
 ### Key Components
 
-| Component | Package | Purpose |
-|-----------|---------|---------|
-| **Dataset Loader** | `@reaatech/classifier-evals-dataset` | Multi-format dataset loading and validation |
-| **Metrics Engine** | `@reaatech/classifier-evals-metrics` | Confusion matrix and classification metrics |
-| **LLM Judge** | `@reaatech/classifier-evals-judge` | LLM-as-judge with cost tracking |
-| **Regression Gates** | `@reaatech/classifier-evals-gates` | CI quality gates with threshold enforcement |
-| **Exporters** | `@reaatech/classifier-evals-exporters` | Phoenix, Langfuse, JSON, HTML export |
-| **MCP Server** | `@reaatech/classifier-evals-mcp-server` | Expose eval tools via MCP protocol |
-| **CLI** | `@reaatech/classifier-evals-cli` | Commander.js CLI for all eval operations |
-| **Core** | `@reaatech/classifier-evals` | Types, Zod schemas, observability, PII redaction |
+| Component            | Package                                 | Purpose                                          |
+| -------------------- | --------------------------------------- | ------------------------------------------------ |
+| **Dataset Loader**   | `@reaatech/classifier-evals-dataset`    | Multi-format dataset loading and validation      |
+| **Metrics Engine**   | `@reaatech/classifier-evals-metrics`    | Confusion matrix and classification metrics      |
+| **LLM Judge**        | `@reaatech/classifier-evals-judge`      | LLM-as-judge with cost tracking                  |
+| **Regression Gates** | `@reaatech/classifier-evals-gates`      | CI quality gates with threshold enforcement      |
+| **Exporters**        | `@reaatech/classifier-evals-exporters`  | Phoenix, Langfuse, JSON, HTML export             |
+| **MCP Server**       | `@reaatech/classifier-evals-mcp-server` | Expose eval tools via MCP protocol               |
+| **CLI**              | `@reaatech/classifier-evals-cli`        | Commander.js CLI for all eval operations         |
+| **Core**             | `@reaatech/classifier-evals`            | Types, Zod schemas, observability, PII redaction |
 
 ---
 
@@ -121,14 +122,14 @@ corresponds to a package in the monorepo.
 
 ### Available Skills
 
-| Skill ID | File | Package |
-|----------|------|---------|
-| `dataset-loading` | `skills/dataset-loading/skill.md` | `@reaatech/classifier-evals-dataset` |
-| `confusion-matrix` | `skills/confusion-matrix/skill.md` | `@reaatech/classifier-evals-metrics` |
-| `llm-as-judge` | `skills/llm-as-judge/skill.md` | `@reaatech/classifier-evals-judge` |
-| `regression-gates` | `skills/regression-gates/skill.md` | `@reaatech/classifier-evals-gates` |
-| `phoenix-export` | `skills/phoenix-export/skill.md` | `@reaatech/classifier-evals-exporters` |
-| `langfuse-export` | `skills/langfuse-export/skill.md` | `@reaatech/classifier-evals-exporters` |
+| Skill ID           | File                               | Package                                |
+| ------------------ | ---------------------------------- | -------------------------------------- |
+| `dataset-loading`  | `skills/dataset-loading/skill.md`  | `@reaatech/classifier-evals-dataset`   |
+| `confusion-matrix` | `skills/confusion-matrix/skill.md` | `@reaatech/classifier-evals-metrics`   |
+| `llm-as-judge`     | `skills/llm-as-judge/skill.md`     | `@reaatech/classifier-evals-judge`     |
+| `regression-gates` | `skills/regression-gates/skill.md` | `@reaatech/classifier-evals-gates`     |
+| `phoenix-export`   | `skills/phoenix-export/skill.md`   | `@reaatech/classifier-evals-exporters` |
+| `langfuse-export`  | `skills/langfuse-export/skill.md`  | `@reaatech/classifier-evals-exporters` |
 
 ---
 
@@ -144,7 +145,12 @@ The MCP server (`@reaatech/classifier-evals-mcp-server`) exposes 5 tools:
   "arguments": {
     "dataset_path": "datasets/test-set.csv",
     "predictions": [
-      {"text": "Reset my password", "label": "password_reset", "predicted_label": "password_reset", "confidence": 0.95}
+      {
+        "text": "Reset my password",
+        "label": "password_reset",
+        "predicted_label": "password_reset",
+        "confidence": 0.95
+      }
     ],
     "metrics": ["accuracy", "f1", "confusion_matrix"],
     "output_format": "json"
@@ -183,10 +189,10 @@ The MCP server (`@reaatech/classifier-evals-mcp-server`) exposes 5 tools:
 {
   "name": "llm_judge",
   "arguments": {
-    "samples": [{"text": "...", "label": "...", "predicted_label": "..."}],
+    "samples": [{ "text": "...", "label": "...", "predicted_label": "..." }],
     "judge_model": "claude-opus",
     "consensus_count": 3,
-    "budget_limit": 10.00
+    "budget_limit": 10.0
   }
 }
 ```
@@ -226,12 +232,12 @@ text,label,predicted_label,confidence
 
 ### Required Fields
 
-| Field | Required | Type | Description |
-|-------|----------|------|-------------|
-| `text` | yes | string | The input text that was classified |
-| `label` | yes | string | Ground truth label |
-| `predicted_label` | yes | string | Model's predicted label |
-| `confidence` | no | number | Model's confidence score (0-1) |
+| Field             | Required | Type   | Description                        |
+| ----------------- | -------- | ------ | ---------------------------------- |
+| `text`            | yes      | string | The input text that was classified |
+| `label`           | yes      | string | Ground truth label                 |
+| `predicted_label` | yes      | string | Model's predicted label            |
+| `confidence`      | no       | number | Model's confidence score (0-1)     |
 
 ---
 
@@ -242,7 +248,7 @@ import { createJudgeEngine } from '@reaatech/classifier-evals-judge';
 
 const judge = createJudgeEngine({
   model: 'claude-opus',
-  budgetLimit: 50.00,
+  budgetLimit: 50.0,
 });
 
 const result = await judge.evaluate(samples);
@@ -254,12 +260,12 @@ console.log(`Agreement rate: ${result.agreementRate}`);
 
 ### Prompt Templates
 
-| Template | Purpose |
-|----------|---------|
-| `classification-eval` | Evaluate if prediction matches ground truth |
-| `ambiguity-detection` | Detect if sample is ambiguous |
-| `error-categorization` | Categorize the type of error |
-| `multi-turn-eval` | Evaluate multi-turn conversation classification |
+| Template               | Purpose                                         |
+| ---------------------- | ----------------------------------------------- |
+| `classification-eval`  | Evaluate if prediction matches ground truth     |
+| `ambiguity-detection`  | Detect if sample is ambiguous                   |
+| `error-categorization` | Categorize the type of error                    |
+| `multi-turn-eval`      | Evaluate multi-turn conversation classification |
 
 ### Consensus Voting
 
@@ -323,7 +329,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: 'pnpm' }
+        with: { node-version: 22, cache: "pnpm" }
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
 
@@ -351,11 +357,11 @@ jobs:
 
 ### Gate Types
 
-| Gate Type | Description |
-|-----------|-------------|
-| `threshold` | Simple threshold on a metric |
+| Gate Type             | Description                      |
+| --------------------- | -------------------------------- |
+| `threshold`           | Simple threshold on a metric     |
 | `baseline-comparison` | Compare against baseline results |
-| `distribution` | Check distribution properties |
+| `distribution`        | Check distribution properties    |
 
 ---
 
@@ -472,19 +478,20 @@ Every evaluation run is logged with:
 
 ### OpenTelemetry Metrics
 
-| Metric | Type | Description |
-|--------|------|-------------|
-| `classifier_evals.runs.total` | Counter | Total evaluation runs |
-| `classifier_evals.samples.evaluated` | Counter | Samples processed |
-| `classifier_evals.judge.calls` | Counter | LLM judge API calls |
-| `classifier_evals.judge.cost` | Histogram | Judge cost per run |
-| `classifier_evals.gates.result` | Gauge | Gate pass/fail (1/0) |
-| `classifier_evals.metrics.accuracy` | Gauge | Overall accuracy |
-| `classifier_evals.metrics.f1_macro` | Gauge | Macro F1 score |
+| Metric                               | Type      | Description           |
+| ------------------------------------ | --------- | --------------------- |
+| `classifier_evals.runs.total`        | Counter   | Total evaluation runs |
+| `classifier_evals.samples.evaluated` | Counter   | Samples processed     |
+| `classifier_evals.judge.calls`       | Counter   | LLM judge API calls   |
+| `classifier_evals.judge.cost`        | Histogram | Judge cost per run    |
+| `classifier_evals.gates.result`      | Gauge     | Gate pass/fail (1/0)  |
+| `classifier_evals.metrics.accuracy`  | Gauge     | Overall accuracy      |
+| `classifier_evals.metrics.f1_macro`  | Gauge     | Macro F1 score        |
 
 ### Tracing
 
 Each evaluation run generates OpenTelemetry spans:
+
 - `eval.run` — root span for evaluation
 - `dataset.load` — dataset loading
 - `metrics.calculate` — metrics calculation

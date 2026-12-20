@@ -30,17 +30,27 @@ pnpm add @reaatech/classifier-evals-judge
 ## Quick Start
 
 ```typescript
-import { createJudgeEngine } from "@reaatech/classifier-evals-judge";
+import { createJudgeEngine } from '@reaatech/classifier-evals-judge';
 
 const judge = createJudgeEngine({
-  model: "claude-opus",
-  budgetLimit: 50.00,
+  model: 'claude-opus',
+  budgetLimit: 50.0,
   concurrency: 5,
 });
 
 const results = await judge.evaluate([
-  { text: "Reset my password", label: "password_reset", predicted_label: "password_reset", confidence: 0.95 },
-  { text: "Cancel my subscription", label: "cancel_subscription", predicted_label: "refund_request", confidence: 0.72 },
+  {
+    text: 'Reset my password',
+    label: 'password_reset',
+    predicted_label: 'password_reset',
+    confidence: 0.95,
+  },
+  {
+    text: 'Cancel my subscription',
+    label: 'cancel_subscription',
+    predicted_label: 'refund_request',
+    confidence: 0.72,
+  },
 ]);
 
 console.log(`Agreement rate: ${(results.agreementRate * 100).toFixed(1)}%`);
@@ -57,27 +67,27 @@ Creates a judge engine with the specified configuration.
 
 ```typescript
 const judge = createJudgeEngine({
-  model: "claude-opus",
-  promptTemplate: "classification-eval",
+  model: 'claude-opus',
+  promptTemplate: 'classification-eval',
   consensusCount: 3,
   maxCostPerSample: 0.05,
-  budgetLimit: 50.00,
+  budgetLimit: 50.0,
   retryCount: 3,
   timeoutMs: 30000,
   concurrency: 5,
 });
 ```
 
-| Config | Type | Default | Description |
-|--------|------|---------|-------------|
-| `model` | `string` | `"gpt-4-turbo"` | LLM model identifier |
-| `promptTemplate` | `string` | `"classification-eval"` | Prompt template to use |
-| `consensusCount` | `number` | `1` | Number of judges for voting |
-| `maxCostPerSample` | `number` | `0.05` | Maximum cost per sample in USD |
-| `budgetLimit` | `number` | `50.00` | Total budget limit in USD |
-| `retryCount` | `number` | `3` | Max retries on failure |
-| `timeoutMs` | `number` | `30000` | Timeout per API call in ms |
-| `concurrency` | `number` | `5` | Max concurrent API calls |
+| Config             | Type     | Default                 | Description                    |
+| ------------------ | -------- | ----------------------- | ------------------------------ |
+| `model`            | `string` | `"gpt-4-turbo"`         | LLM model identifier           |
+| `promptTemplate`   | `string` | `"classification-eval"` | Prompt template to use         |
+| `consensusCount`   | `number` | `1`                     | Number of judges for voting    |
+| `maxCostPerSample` | `number` | `0.05`                  | Maximum cost per sample in USD |
+| `budgetLimit`      | `number` | `50.00`                 | Total budget limit in USD      |
+| `retryCount`       | `number` | `3`                     | Max retries on failure         |
+| `timeoutMs`        | `number` | `30000`                 | Timeout per API call in ms     |
+| `concurrency`      | `number` | `5`                     | Max concurrent API calls       |
 
 #### `JudgeEngine.evaluate(samples: ClassificationResult[]): Promise<JudgeAggregateResult>`
 
@@ -115,38 +125,38 @@ Resets the cost tracker to zero.
 Creates an independent cost tracker for use outside the judge engine.
 
 ```typescript
-import { createCostTracker } from "@reaatech/classifier-evals-judge";
+import { createCostTracker } from '@reaatech/classifier-evals-judge';
 
 const tracker = createCostTracker();
-tracker.recordCall("claude-opus", { inputTokens: 150, outputTokens: 50 });
+tracker.recordCall('claude-opus', { inputTokens: 150, outputTokens: 50 });
 console.log(`Current cost: $${tracker.totalCost.toFixed(4)}`);
 console.log(`Remaining budget: $${tracker.budgetRemaining.toFixed(4)}`);
 ```
 
 #### `CostTracker`
 
-| Method | Description |
-|--------|-------------|
+| Method                     | Description                                |
+| -------------------------- | ------------------------------------------ |
 | `recordCall(model, usage)` | Record a single LLM call with token counts |
-| `getAccount()` | Get current cost accounting |
-| `checkBudget()` | Check if budget has been exceeded |
-| `reset()` | Reset all cost accumulators |
-| `totalCost` | Cumulative cost of all recorded calls |
-| `budgetRemaining` | Budget limit minus total cost |
-| `budgetExceeded` | Whether the budget has been exceeded |
+| `getAccount()`             | Get current cost accounting                |
+| `checkBudget()`            | Check if budget has been exceeded          |
+| `reset()`                  | Reset all cost accumulators                |
+| `totalCost`                | Cumulative cost of all recorded calls      |
+| `budgetRemaining`          | Budget limit minus total cost              |
+| `budgetExceeded`           | Whether the budget has been exceeded       |
 
 #### `ModelPricing`
 
 Default pricing for common models:
 
-| Model | Input ($/1M tokens) | Output ($/1M tokens) |
-|-------|---------------------|----------------------|
-| `claude-opus` | $15.00 | $75.00 |
-| `claude-sonnet` | $3.00 | $15.00 |
-| `claude-haiku` | $0.25 | $1.25 |
-| `gpt-4-turbo` | $10.00 | $30.00 |
-| `gpt-4` | $30.00 | $60.00 |
-| `gpt-3.5-turbo` | $0.50 | $1.50 |
+| Model           | Input ($/1M tokens) | Output ($/1M tokens) |
+| --------------- | ------------------- | -------------------- |
+| `claude-opus`   | $15.00              | $75.00               |
+| `claude-sonnet` | $3.00               | $15.00               |
+| `claude-haiku`  | $0.25               | $1.25                |
+| `gpt-4-turbo`   | $10.00              | $30.00               |
+| `gpt-4`         | $30.00              | $60.00               |
+| `gpt-3.5-turbo` | $0.50               | $1.50                |
 
 ### Prompt Templates
 
@@ -155,23 +165,23 @@ Default pricing for common models:
 Returns a pre-built prompt template by name.
 
 ```typescript
-import { getPromptTemplate, formatPrompt } from "@reaatech/classifier-evals-judge";
+import { getPromptTemplate, formatPrompt } from '@reaatech/classifier-evals-judge';
 
-const template = getPromptTemplate("classification-eval");
+const template = getPromptTemplate('classification-eval');
 const prompt = formatPrompt(template, {
-  text: "Reset my password",
-  label: "password_reset",
-  predicted_label: "password_reset",
+  text: 'Reset my password',
+  label: 'password_reset',
+  predicted_label: 'password_reset',
   confidence: 0.95,
 });
 ```
 
-| Template | Purpose |
-|----------|---------|
-| `classification-eval` | Evaluate if prediction matches ground truth |
-| `ambiguity-detection` | Detect if a sample is inherently ambiguous |
+| Template               | Purpose                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| `classification-eval`  | Evaluate if prediction matches ground truth             |
+| `ambiguity-detection`  | Detect if a sample is inherently ambiguous              |
 | `error-categorization` | Categorize the type of error (e.g., semantic, boundary) |
-| `multi-turn-eval` | Evaluate multi-turn conversation classification |
+| `multi-turn-eval`      | Evaluate multi-turn conversation classification         |
 
 #### `formatPrompt(template: PromptTemplate, variables: Record<string, unknown>): string`
 
@@ -188,18 +198,18 @@ Registers a custom prompt template for use with the judge engine.
 Runs multiple judges on a single sample and resolves consensus.
 
 ```typescript
-import { executeConsensusVoting } from "@reaatech/classifier-evals-judge";
+import { executeConsensusVoting } from '@reaatech/classifier-evals-judge';
 
 const result = await executeConsensusVoting(sample, [judge1, judge2, judge3], {
-  votingStrategy: "majority",
-  tieBreaker: "highest_confidence",
+  votingStrategy: 'majority',
+  tieBreaker: 'highest_confidence',
 });
 ```
 
-| Config | Type | Default | Description |
-|--------|------|---------|-------------|
-| `votingStrategy` | `"majority" \| "unanimous" \| "weighted"` | `"majority"` | How votes are resolved |
-| `tieBreaker` | `"highest_confidence" \| "most_experienced"` | `"highest_confidence"` | How ties are broken |
+| Config           | Type                                         | Default                | Description            |
+| ---------------- | -------------------------------------------- | ---------------------- | ---------------------- |
+| `votingStrategy` | `"majority" \| "unanimous" \| "weighted"`    | `"majority"`           | How votes are resolved |
+| `tieBreaker`     | `"highest_confidence" \| "most_experienced"` | `"highest_confidence"` | How ties are broken    |
 
 #### `executeBatchConsensusVoting(samples: ClassificationResult[], judges: JudgeEngine[]): Promise<ConsensusResult[]>`
 
@@ -224,7 +234,10 @@ Aggregates individual judge results into comprehensive statistics.
 Aggregates consensus results including agreement rates and per-class breakdowns.
 
 ```typescript
-import { aggregateConsensusResults, generateJudgeSummaryReport } from "@reaatech/classifier-evals-judge";
+import {
+  aggregateConsensusResults,
+  generateJudgeSummaryReport,
+} from '@reaatech/classifier-evals-judge';
 
 const aggregated = aggregateConsensusResults(consensusResults);
 console.log(`Agreement: ${(aggregated.agreementRate * 100).toFixed(1)}%`);
@@ -247,8 +260,8 @@ Exports judge results to JSON or CSV.
 
 ```typescript
 const judge = createJudgeEngine({
-  model: "claude-sonnet",
-  budgetLimit: 10.00,
+  model: 'claude-sonnet',
+  budgetLimit: 10.0,
 });
 
 const results = await judge.evaluate(largeBatch);
@@ -260,9 +273,9 @@ if (results.budgetExceeded) {
 ### Consensus with Multiple Providers
 
 ```typescript
-const claudeJudge = createJudgeEngine({ model: "claude-sonnet" });
-const gpt4Judge = createJudgeEngine({ model: "gpt-4-turbo" });
-const haikuJudge = createJudgeEngine({ model: "claude-haiku" });
+const claudeJudge = createJudgeEngine({ model: 'claude-sonnet' });
+const gpt4Judge = createJudgeEngine({ model: 'gpt-4-turbo' });
+const haikuJudge = createJudgeEngine({ model: 'claude-haiku' });
 
 const result = await executeConsensusVoting(sample, [claudeJudge, gpt4Judge, haikuJudge]);
 console.log(`Judges agree: ${result.agree}, Outcome: ${result.correct}`);
@@ -271,10 +284,10 @@ console.log(`Judges agree: ${result.agree}, Outcome: ${result.correct}`);
 ### Custom Prompt Template
 
 ```typescript
-import { registerCustomTemplate } from "@reaatech/classifier-evals-judge";
+import { registerCustomTemplate } from '@reaatech/classifier-evals-judge';
 
-registerCustomTemplate("domain-specific", {
-  system: "You are an expert in healthcare classification.",
+registerCustomTemplate('domain-specific', {
+  system: 'You are an expert in healthcare classification.',
   user: `Is the predicted label correct for this medical text?
 
 Text: {{text}}

@@ -16,9 +16,10 @@ describe('eval run and gate helpers', () => {
     });
 
     expect(evalRun.dataset_name).toBe('samples.jsonl');
-    expect((evalRun.metadata?.distribution_metrics as { unknown_rate: number }).unknown_rate).toBe(
-      0.5,
-    );
+    expect(
+      (evalRun.metadata?.distribution_metrics as { unknown_rate: number } | undefined)
+        ?.unknown_rate,
+    ).toBe(0.5);
 
     const gate = normalizeRegressionGate({
       name: 'baseline',

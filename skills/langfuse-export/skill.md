@@ -43,25 +43,26 @@ classifier-evals export --results results.json --langfuse
 
 ## Configuration
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `publicKey` | Langfuse public key | `LANGFUSE_PUBLIC_KEY` env var |
-| `secretKey` | Langfuse secret key | `LANGFUSE_SECRET_KEY` env var |
-| `baseUrl` | Langfuse API endpoint | `https://cloud.langfuse.com` |
-| `traceName` | Name for the trace | `classifier-evaluation` |
-| `sessionId` | Session ID for grouping | `eval-<run_id>` |
+| Option      | Description             | Default                       |
+| ----------- | ----------------------- | ----------------------------- |
+| `publicKey` | Langfuse public key     | `LANGFUSE_PUBLIC_KEY` env var |
+| `secretKey` | Langfuse secret key     | `LANGFUSE_SECRET_KEY` env var |
+| `baseUrl`   | Langfuse API endpoint   | `https://cloud.langfuse.com`  |
+| `traceName` | Name for the trace      | `classifier-evaluation`       |
+| `sessionId` | Session ID for grouping | `eval-<run_id>`               |
 
 ## Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `LANGFUSE_PUBLIC_KEY` | Langfuse public API key |
-| `LANGFUSE_SECRET_KEY` | Langfuse secret API key |
-| `LANGFUSE_BASE_URL` | Custom Langfuse endpoint (optional) |
+| Variable              | Description                         |
+| --------------------- | ----------------------------------- |
+| `LANGFUSE_PUBLIC_KEY` | Langfuse public API key             |
+| `LANGFUSE_SECRET_KEY` | Langfuse secret API key             |
+| `LANGFUSE_BASE_URL`   | Custom Langfuse endpoint (optional) |
 
 ## Exported Data
 
 Each eval run creates one trace event with:
+
 - **Input**: `dataset_path`, `total_samples`
 - **Output**: Full `metrics` object, `all_gates_passed`
 - **Metadata**: `duration_ms`, `run_id`, confusion matrix label count

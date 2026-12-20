@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
 - Initial release with core evaluation functionality
 - Multi-format dataset loading (CSV, JSON, JSONL)
 - Confusion matrix with per-class metrics
@@ -21,18 +22,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CLI tool with eval, compare, judge, gates, and report commands
 
 ### Changed
+
 - N/A
 
 ### Deprecated
+
 - N/A
 
 ### Removed
+
 - N/A
 
 ### Fixed
+
 - N/A
 
 ### Security
+
 - N/A
 
 ---
@@ -40,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - 2026-04-19
 
 ### Added
+
 - Initial implementation of classifier-evals library
 - Core domain types with Zod schemas
 - Dataset loader supporting CSV, JSON, and JSONL formats

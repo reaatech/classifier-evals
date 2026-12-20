@@ -80,11 +80,11 @@ pnpm typecheck
 Evaluate a classifier on a CSV dataset in under 10 lines:
 
 ```typescript
-import { loadDataset } from "@reaatech/classifier-evals-dataset";
-import { calculateAllMetrics, buildConfusionMatrix } from "@reaatech/classifier-evals-metrics";
+import { loadDataset } from '@reaatech/classifier-evals-dataset';
+import { calculateAllMetrics, buildConfusionMatrix } from '@reaatech/classifier-evals-metrics';
 
 // Load and evaluate
-const dataset = await loadDataset("./test-set.csv");
+const dataset = await loadDataset('./test-set.csv');
 const metrics = calculateAllMetrics(dataset.samples);
 const cm = buildConfusionMatrix(dataset.samples);
 
@@ -92,31 +92,31 @@ console.log(`Accuracy: ${(metrics.accuracy * 100).toFixed(1)}%`);
 console.log(`Macro F1: ${(metrics.f1_macro * 100).toFixed(1)}%`);
 
 // Add LLM-as-judge
-import { createJudgeEngine } from "@reaatech/classifier-evals-judge";
-const judge = createJudgeEngine({ model: "claude-haiku", budgetLimit: 5.00 });
+import { createJudgeEngine } from '@reaatech/classifier-evals-judge';
+const judge = createJudgeEngine({ model: 'claude-haiku', budgetLimit: 5.0 });
 const judged = await judge.evaluate(dataset.samples);
 
 // Check regression gates
-import { createGateEngine } from "@reaatech/classifier-evals-gates";
+import { createGateEngine } from '@reaatech/classifier-evals-gates';
 const engine = createGateEngine();
 const gateResult = engine.evaluateGates(metrics, [
-  { name: "accuracy", type: "threshold", metric: "accuracy", operator: ">=", threshold: 0.85 },
+  { name: 'accuracy', type: 'threshold', metric: 'accuracy', operator: '>=', threshold: 0.85 },
 ]);
-console.log(gateResult.passed ? "All gates passed" : "Some gates failed");
+console.log(gateResult.passed ? 'All gates passed' : 'Some gates failed');
 ```
 
 ## Packages
 
-| Package | Description |
-| ------- | ----------- |
-| [`@reaatech/classifier-evals`](./packages/classifier-evals) | Core types, Zod schemas, utilities, logging, OpenTelemetry, PII redaction |
-| [`@reaatech/classifier-evals-dataset`](./packages/dataset) | Multi-format dataset loading, validation, splitting, label management |
-| [`@reaatech/classifier-evals-metrics`](./packages/metrics) | Confusion matrix, 14 classification metrics, model comparison |
-| [`@reaatech/classifier-evals-judge`](./packages/judge) | LLM-as-judge with cost tracking, consensus voting, prompt templates |
-| [`@reaatech/classifier-evals-gates`](./packages/gates) | Regression quality gates for CI integration |
-| [`@reaatech/classifier-evals-exporters`](./packages/exporters) | JSON, HTML, Phoenix, and Langfuse exporters |
-| [`@reaatech/classifier-evals-mcp-server`](./packages/mcp-server) | MCP server exposing evaluation tools |
-| [`@reaatech/classifier-evals-cli`](./packages/cli) | Commander.js CLI with eval, compare, gates, judge, and export commands |
+| Package                                                          | Description                                                               |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [`@reaatech/classifier-evals`](./packages/classifier-evals)      | Core types, Zod schemas, utilities, logging, OpenTelemetry, PII redaction |
+| [`@reaatech/classifier-evals-dataset`](./packages/dataset)       | Multi-format dataset loading, validation, splitting, label management     |
+| [`@reaatech/classifier-evals-metrics`](./packages/metrics)       | Confusion matrix, 14 classification metrics, model comparison             |
+| [`@reaatech/classifier-evals-judge`](./packages/judge)           | LLM-as-judge with cost tracking, consensus voting, prompt templates       |
+| [`@reaatech/classifier-evals-gates`](./packages/gates)           | Regression quality gates for CI integration                               |
+| [`@reaatech/classifier-evals-exporters`](./packages/exporters)   | JSON, HTML, Phoenix, and Langfuse exporters                               |
+| [`@reaatech/classifier-evals-mcp-server`](./packages/mcp-server) | MCP server exposing evaluation tools                                      |
+| [`@reaatech/classifier-evals-cli`](./packages/cli)               | Commander.js CLI with eval, compare, gates, judge, and export commands    |
 
 ## Documentation
 

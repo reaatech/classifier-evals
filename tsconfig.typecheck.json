@@ -1,7 +1,6 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@reaatech/classifier-evals": ["./packages/classifier-evals/src/index.ts"],
       "@reaatech/classifier-evals-dataset": ["./packages/dataset/src/index.ts"],

@@ -31,7 +31,10 @@ const dataset = await loadDataset('path/to/dataset.csv');
 const validationResult = validateDataset(dataset);
 
 if (validationResult.warnings.length > 0) {
-  console.log('Warnings:', validationResult.warnings.map(w => w.message));
+  console.log(
+    'Warnings:',
+    validationResult.warnings.map((w) => w.message),
+  );
 }
 
 // Split into train/test (stratified by label)
@@ -55,8 +58,8 @@ const normalized = normalizeLabels(dataset, {
 
 // Map synonyms to canonical labels
 const mapped = applyLabelAliases(dataset, {
-  'password_reset': 'account',
-  'forgot_password': 'account',
+  password_reset: 'account',
+  forgot_password: 'account',
 });
 ```
 
@@ -74,16 +77,16 @@ classifier-evals eval --dataset data.jsonl --format jsonl
 
 ### Required Columns
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `text` | string | The input text that was classified |
-| `label` | string | Ground truth label |
-| `predicted_label` | string | Model's predicted label |
+| Column            | Type   | Description                        |
+| ----------------- | ------ | ---------------------------------- |
+| `text`            | string | The input text that was classified |
+| `label`           | string | Ground truth label                 |
+| `predicted_label` | string | Model's predicted label            |
 
 ### Optional Columns
 
-| Column | Type | Description |
-|--------|------|-------------|
+| Column       | Type   | Description                    |
+| ------------ | ------ | ------------------------------ |
 | `confidence` | number | Model's confidence score (0-1) |
 
 ## Examples

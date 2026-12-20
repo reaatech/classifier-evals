@@ -93,6 +93,7 @@ Each package uses **tsup** for building, configured identically:
 ```
 
 Output per package:
+
 - `dist/index.js` — ESM
 - `dist/index.cjs` — CJS
 - `dist/index.d.ts` — TypeScript declarations
@@ -103,26 +104,31 @@ Output per package:
 ## Design Principles
 
 ### 1. Reproducibility First
+
 - Same inputs always produce same outputs (deterministic seed management)
 - Version all configuration and datasets
 - Track eval run metadata for auditability
 
 ### 2. Cost-Aware Evaluation
+
 - LLM-as-judge costs tracked per-request
 - Budget limits enforced (soft and hard)
 - Cost estimation before running expensive operations
 
 ### 3. CI-Native Design
+
 - Exit codes suitable for automation
 - JUnit XML and GitHub Actions output formatting
 - Fast gate evaluation with caching
 
 ### 4. Pluggable Architecture
+
 - Dataset loaders are swappable (CSV, JSON)
 - Metrics are extensible (add custom metrics)
 - Exporters are pluggable (Phoenix, Langfuse, custom)
 
 ### 5. Privacy-Preserving
+
 - Never log raw text from datasets
 - PII redaction in all outputs
 - Hash sensitive identifiers
@@ -176,11 +182,13 @@ Output per package:
 ```
 
 **Supported Formats:**
+
 - **CSV**: RFC 4180 compliant with quoted-field handling
 - **JSON**: Array of objects or object with `{ samples, data, results }` field
 - **JSONL**: Newline-delimited JSON (one sample per line)
 
 **Validation Steps:**
+
 1. Schema validation (required columns: text, label, predicted_label)
 2. Confidence score range validation (0-1)
 3. Label distribution analysis (imbalance detection)
@@ -216,18 +224,21 @@ Output per package:
 ```
 
 **Confusion Matrix:**
+
 - Multi-class support (handles any number of classes)
 - Per-class TP/FP/FN/TN calculation
 - Row normalization (recall view), column normalization (precision view), overall normalization
 - Error rate per class, top misclassification pairs
 
 **Classification Metrics (14 total):**
+
 - **Accuracy**: Overall correct predictions
 - **Precision/Recall/F1**: Macro, micro, and weighted averages
 - **Matthews Correlation Coefficient**: Gorodkin (2004) generalized multi-class formula
 - **Cohen's Kappa**: Inter-rater reliability beyond chance
 
 **Model Comparison:**
+
 - Accuracy difference with McNemar's test p-value
 - Cohen's d effect size
 - Per-class F1 comparison with improvement/regression flags
@@ -278,6 +289,7 @@ Output per package:
 ```
 
 **Judge Engine:**
+
 - Multi-provider support (Anthropic Claude + OpenAI GPT)
 - Batch processing with configurable concurrency
 - Exponential backoff retry on failures
@@ -285,6 +297,7 @@ Output per package:
 - PII redaction before sending to LLM
 
 **Prompt Templates:**
+
 - `classification-eval` — "Is the predicted label correct?"
 - `ambiguity-detection` — "Is this sample ambiguous?"
 - `error-categorization` — "What type of error occurred?"
@@ -292,12 +305,14 @@ Output per package:
 - Custom templates registerable via `registerCustomTemplate()`
 
 **Consensus Voting:**
+
 - Majority voting across N judges
 - Weighted voting by judge reliability
 - Disagreement analysis and flagging
 - Optimal judge count estimation for budget constraints
 
 **Cost Tracking:**
+
 - Per-model token pricing (Claude Opus, Sonnet, Haiku; GPT-4, GPT-4-turbo, GPT-3.5)
 - Real-time budget tracking with limit enforcement
 - Cost accounting by model and category
@@ -330,19 +345,23 @@ Output per package:
 ```
 
 **Threshold Gates:**
+
 - Any ClassificationMetrics scalar with configurable operator (`>=`, `<=`, `>`, `<`, `==`)
 - YAML-based configuration loading
 
 **Baseline Comparison:**
+
 - Compare `f1_per_class` against persisted baseline `EvalRun`
 - Allow a configurable number of per-class regressions
 - Compare scalar metrics with operator-based threshold
 
 **Distribution Gates:**
+
 - Check `unknown_rate` from `evalRun.metadata.distribution_metrics`
 - Extensible to any distribution metric stored in metadata
 
 **CI Integration:**
+
 - GitHub Actions annotations (`::error::` format)
 - JUnit XML for CI test report consumption
 - PR comment markdown generation
@@ -383,12 +402,14 @@ Output per package:
 ```
 
 **JSON Exporter:**
+
 - Full eval results in structured JSON
 - PII-redacted metadata
 - Optional sample inclusion
 - Judge results summary
 
 **HTML Exporter:**
+
 - Self-contained HTML with inline SVGs (no CDN)
 - Confusion matrix heatmap with color-coded cells
 - Per-class grouped bar charts
@@ -396,12 +417,14 @@ Output per package:
 - Gate results and judge results sections (when present)
 
 **Phoenix Exporter:**
+
 - OTel trace with full metrics as span attributes
 - HTTP POST transport with configurable endpoint
 - Auth via `Authorization: Bearer` header
 - 30-second timeout with AbortController
 
 **Langfuse Exporter:**
+
 - Trace ingestion via Langfuse public API
 - HTTP Basic Authentication
 - Structured input/output/metadata
@@ -489,25 +512,25 @@ Output per package:
 
 Every evaluation run generates OpenTelemetry spans:
 
-| Span | Attributes | Source |
-|------|------------|--------|
-| `eval.run` | dataset, samples, model | `@reaatech/classifier-evals` |
-| `dataset.load` | format, path | `@reaatech/classifier-evals` |
-| `metrics.calculate` | metrics.types | `@reaatech/classifier-evals` |
-| `judge.evaluate` | model, samples | `@reaatech/classifier-evals` |
-| `gates.check` | gates.count | `@reaatech/classifier-evals` |
+| Span                | Attributes              | Source                       |
+| ------------------- | ----------------------- | ---------------------------- |
+| `eval.run`          | dataset, samples, model | `@reaatech/classifier-evals` |
+| `dataset.load`      | format, path            | `@reaatech/classifier-evals` |
+| `metrics.calculate` | metrics.types           | `@reaatech/classifier-evals` |
+| `judge.evaluate`    | model, samples          | `@reaatech/classifier-evals` |
+| `gates.check`       | gates.count             | `@reaatech/classifier-evals` |
 
 ### Metrics
 
-| Metric | Type | Labels | Description |
-|--------|------|--------|-------------|
-| `classifier_evals.runs.total` | Counter | `status` | Total evaluation runs |
-| `classifier_evals.samples.evaluated` | Counter | `dataset` | Samples processed |
-| `classifier_evals.judge.calls` | Counter | `model`, `status` | LLM judge API calls |
-| `classifier_evals.judge.cost` | Histogram | `model` | Judge cost per run |
-| `classifier_evals.gates.result` | Gauge | `gate_name` | Gate pass/fail (1/0) |
-| `classifier_evals.metrics.accuracy` | Gauge | `dataset` | Overall accuracy |
-| `classifier_evals.metrics.f1_macro` | Gauge | `dataset` | Macro F1 score |
+| Metric                               | Type      | Labels            | Description           |
+| ------------------------------------ | --------- | ----------------- | --------------------- |
+| `classifier_evals.runs.total`        | Counter   | `status`          | Total evaluation runs |
+| `classifier_evals.samples.evaluated` | Counter   | `dataset`         | Samples processed     |
+| `classifier_evals.judge.calls`       | Counter   | `model`, `status` | LLM judge API calls   |
+| `classifier_evals.judge.cost`        | Histogram | `model`           | Judge cost per run    |
+| `classifier_evals.gates.result`      | Gauge     | `gate_name`       | Gate pass/fail (1/0)  |
+| `classifier_evals.metrics.accuracy`  | Gauge     | `dataset`         | Overall accuracy      |
+| `classifier_evals.metrics.f1_macro`  | Gauge     | `dataset`         | Macro F1 score        |
 
 ### Logging
 
@@ -530,15 +553,15 @@ All logs are structured JSON with Pino and automatic redaction of secrets:
 
 ## Failure Modes
 
-| Failure | Detection | Recovery |
-|---------|-----------|----------|
-| Dataset load error | File not found, parse error | Return detailed error, suggest fixes |
-| Invalid schema | Missing required columns | List missing columns, show expected schema |
-| LLM API error | Non-2xx response | Retry with exponential backoff, skip sample |
-| Budget exceeded | Cost > budget limit | Stop judge, return partial results |
-| Gate evaluation error | Invalid gate config | Log error, fail open with warning |
-| Export error | Network/storage failure | Log error, continue with other exports |
-| Timeout | Request exceeds timeout | Return partial results, log warning |
+| Failure               | Detection                   | Recovery                                    |
+| --------------------- | --------------------------- | ------------------------------------------- |
+| Dataset load error    | File not found, parse error | Return detailed error, suggest fixes        |
+| Invalid schema        | Missing required columns    | List missing columns, show expected schema  |
+| LLM API error         | Non-2xx response            | Retry with exponential backoff, skip sample |
+| Budget exceeded       | Cost > budget limit         | Stop judge, return partial results          |
+| Gate evaluation error | Invalid gate config         | Log error, fail open with warning           |
+| Export error          | Network/storage failure     | Log error, continue with other exports      |
+| Timeout               | Request exceeds timeout     | Return partial results, log warning         |
 
 ---
 

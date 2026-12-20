@@ -30,8 +30,8 @@ const samples = [
 
 // Build confusion matrix
 const cm = buildConfusionMatrix(samples);
-console.log(cm.labels);        // ['farewell', 'greeting']
-console.log(cm.per_class[0]);  // { label, tp, fp, fn, tn, precision, recall, f1, support }
+console.log(cm.labels); // ['farewell', 'greeting']
+console.log(cm.per_class[0]); // { label, tp, fp, fn, tn, precision, recall, f1, support }
 
 // Calculate all 14 metrics
 const metrics = calculateAllMetrics(samples);
@@ -64,22 +64,22 @@ classifier-evals compare --baseline results/v1.json --candidate results/v2.json
 
 ## Metrics
 
-| Metric | Description |
-|--------|-------------|
-| `accuracy` | Overall correct predictions / total |
-| `precision_macro` | Unweighted mean precision per class |
-| `recall_macro` | Unweighted mean recall per class |
-| `f1_macro` | Unweighted mean F1 per class |
-| `precision_micro` | Global precision (equals accuracy for multi-class) |
-| `recall_micro` | Global recall (equals accuracy for multi-class) |
-| `f1_micro` | Global F1 (equals accuracy for multi-class) |
-| `precision_weighted` | Per-class precision weighted by support |
-| `recall_weighted` | Per-class recall weighted by support |
-| `f1_weighted` | Per-class F1 weighted by support |
-| `matthews_correlation` | MCC (Gorodkin 2004 generalized multi-class) |
-| `cohens_kappa` | Inter-rater agreement beyond chance |
-| `total_samples` | Number of samples |
-| `correct_predictions` | Number of correct predictions |
+| Metric                 | Description                                        |
+| ---------------------- | -------------------------------------------------- |
+| `accuracy`             | Overall correct predictions / total                |
+| `precision_macro`      | Unweighted mean precision per class                |
+| `recall_macro`         | Unweighted mean recall per class                   |
+| `f1_macro`             | Unweighted mean F1 per class                       |
+| `precision_micro`      | Global precision (equals accuracy for multi-class) |
+| `recall_micro`         | Global recall (equals accuracy for multi-class)    |
+| `f1_micro`             | Global F1 (equals accuracy for multi-class)        |
+| `precision_weighted`   | Per-class precision weighted by support            |
+| `recall_weighted`      | Per-class recall weighted by support               |
+| `f1_weighted`          | Per-class F1 weighted by support                   |
+| `matthews_correlation` | MCC (Gorodkin 2004 generalized multi-class)        |
+| `cohens_kappa`         | Inter-rater agreement beyond chance                |
+| `total_samples`        | Number of samples                                  |
+| `correct_predictions`  | Number of correct predictions                      |
 
 ## Related Skills
 
