@@ -37,7 +37,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "@reaatech/classifier-evals": "workspace:*",
     "@reaatech/classifier-evals-dataset": "workspace:*",
     "@reaatech/classifier-evals-exporters": "workspace:*",
