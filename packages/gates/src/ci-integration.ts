@@ -126,7 +126,10 @@ export function generatePRComment(results: GateResult[], evalResults?: EvalRun):
 
   for (const result of results) {
     const status = result.passed ? '✅ Passed' : '❌ Failed';
-    const reason = (result.message ?? '-').replace(/\|/g, '\\|');
+    const reason = (result.message ?? '-')
+      .replace(/\\/g, '\\\\')
+      .replace(/\|/g, '\\|')
+      .replace(/\r?\n/g, '<br>');
     comment += `| ${result.gate.name} | ${status} | ${reason} |\n`;
   }
 

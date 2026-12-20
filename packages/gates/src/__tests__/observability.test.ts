@@ -95,6 +95,24 @@ describe('observability and CI helpers', () => {
     expect(resolved).toBe('ok');
   });
 
+  it('escapes Markdown table cells without corrupting backslashes', () => {
+    const results: GateResult[] = [
+      {
+        gate: {
+          name: 'accuracy',
+          type: 'threshold',
+          metric: 'accuracy',
+          operator: '>=',
+          threshold: 0.8,
+        },
+        passed: false,
+        message: 'bad\\value|next\nline',
+        failures: [],
+      },
+    ];
+    expect(generatePRComment(results)).toContain(String.raw`bad\\value\|next<br>line`);
+  });
+
   it('generates PR comment with eval results summary', () => {
     const gateResults: GateResult[] = [
       {
