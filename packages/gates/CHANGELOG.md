@@ -1,5 +1,17 @@
 # @reaatech/classifier-evals-gates
 
+## 0.2.0
+
+### Minor Changes
+
+- [#138](https://github.com/reaatech/classifier-evals/pull/138) [`f3d0a2c`](https://github.com/reaatech/classifier-evals/commit/f3d0a2c46e31b9c114a763d3653e94214ada5a93) Thanks [@reaatech](https://github.com/reaatech)! - Modernize the evaluation toolchain and all runtime dependencies, including the OpenAI and Anthropic SDKs. Add secure CI, OIDC provenance publishing, GitHub Packages mirroring, strict audits, and packed-package verification.
+
+### Patch Changes
+
+- Updated dependencies [[`f3d0a2c`](https://github.com/reaatech/classifier-evals/commit/f3d0a2c46e31b9c114a763d3653e94214ada5a93)]:
+  - @reaatech/classifier-evals@0.2.0
+  - @reaatech/classifier-evals-metrics@0.2.0
+
 ## 0.1.1
 
 ### Patch Changes

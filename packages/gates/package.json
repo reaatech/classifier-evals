@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/classifier-evals-gates",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Regression quality gates for CI-integrated classifier evaluation",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
