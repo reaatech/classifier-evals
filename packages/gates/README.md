@@ -30,21 +30,33 @@ pnpm add @reaatech/classifier-evals-gates
 ## Quick Start
 
 ```typescript
-import { createGateEngine } from "@reaatech/classifier-evals-gates";
-import { calculateAllMetrics } from "@reaatech/classifier-evals-metrics";
+import { createGateEngine } from '@reaatech/classifier-evals-gates';
+import { calculateAllMetrics } from '@reaatech/classifier-evals-metrics';
 
 const metrics = calculateAllMetrics(samples);
 
 const gates = [
-  { name: "overall-accuracy", type: "threshold", metric: "accuracy", operator: ">=", threshold: 0.85 },
-  { name: "macro-f1", type: "threshold", metric: "f1_macro", operator: ">=", threshold: 0.80 },
-  { name: "unknown-rate", type: "distribution", metric: "unknown_rate", operator: "<=", threshold: 0.05 },
+  {
+    name: 'overall-accuracy',
+    type: 'threshold',
+    metric: 'accuracy',
+    operator: '>=',
+    threshold: 0.85,
+  },
+  { name: 'macro-f1', type: 'threshold', metric: 'f1_macro', operator: '>=', threshold: 0.8 },
+  {
+    name: 'unknown-rate',
+    type: 'distribution',
+    metric: 'unknown_rate',
+    operator: '<=',
+    threshold: 0.05,
+  },
 ];
 
 const engine = createGateEngine();
 const result = engine.evaluateGates(metrics, gates);
 
-console.log(result.passed ? "All gates passed" : "Some gates failed");
+console.log(result.passed ? 'All gates passed' : 'Some gates failed');
 // Individual results: result.gateResults[]
 ```
 
@@ -58,8 +70,8 @@ Creates a gate engine instance.
 
 ```typescript
 const engine = createGateEngine({
-  cacheResults: true,     // Cache gate results for 60 seconds (default: true)
-  baselinePath: "./results/baseline.json",  // Default baseline path
+  cacheResults: true, // Cache gate results for 60 seconds (default: true)
+  baselinePath: './results/baseline.json', // Default baseline path
 });
 ```
 
@@ -93,10 +105,10 @@ Simple comparison of a metric against a threshold with configurable operator.
 
 ```typescript
 const gate = {
-  name: "overall-accuracy",
-  type: "threshold",
-  metric: "accuracy",
-  operator: ">=",
+  name: 'overall-accuracy',
+  type: 'threshold',
+  metric: 'accuracy',
+  operator: '>=',
   threshold: 0.85,
 };
 ```
@@ -111,11 +123,11 @@ Compares current metrics against a persisted baseline evaluation run.
 
 ```typescript
 const gate = {
-  name: "no-regression",
-  type: "baseline-comparison",
-  metric: "f1_per_class",
+  name: 'no-regression',
+  type: 'baseline-comparison',
+  metric: 'f1_per_class',
   allow_regression_in: 0, // No class can regress below baseline F1
-  baseline_path: "./results/baseline.json",
+  baseline_path: './results/baseline.json',
 };
 ```
 
@@ -129,10 +141,10 @@ Checks distribution properties from the eval run's metadata (e.g., `unknown_rate
 
 ```typescript
 const gate = {
-  name: "unknown-rate",
-  type: "distribution",
-  metric: "unknown_rate",
-  operator: "<=",
+  name: 'unknown-rate',
+  type: 'distribution',
+  metric: 'unknown_rate',
+  operator: '<=',
   threshold: 0.05,
 };
 ```
@@ -174,9 +186,9 @@ gates:
 ```
 
 ```typescript
-import { loadRegressionGatesFromFile } from "@reaatech/classifier-evals-gates";
+import { loadRegressionGatesFromFile } from '@reaatech/classifier-evals-gates';
 
-const gates = loadRegressionGatesFromFile("./gates.yaml");
+const gates = loadRegressionGatesFromFile('./gates.yaml');
 const result = engine.evaluateGates(metrics, gates, { evalRun });
 ```
 
@@ -191,7 +203,7 @@ Normalizes a raw gate configuration object into a typed `RegressionGate`. Handle
 Generates `{ exitCode, summary, details, annotations }` for GitHub Actions integration.
 
 ```typescript
-import { generateGitHubOutput, isGitHubActions } from "@reaatech/classifier-evals-gates";
+import { generateGitHubOutput, isGitHubActions } from '@reaatech/classifier-evals-gates';
 
 const output = generateGitHubOutput(result.gateResults);
 console.log(output.summary);
@@ -222,17 +234,17 @@ Sets a GitHub Actions output variable.
 ### Gate with Per-Class Baseline Comparison
 
 ```typescript
-import { loadRegressionGatesFromFile, createGateEngine } from "@reaatech/classifier-evals-gates";
-import { loadEvalRunFromFile } from "@reaatech/classifier-evals";
+import { loadRegressionGatesFromFile, createGateEngine } from '@reaatech/classifier-evals-gates';
+import { loadEvalRunFromFile } from '@reaatech/classifier-evals';
 
-const gates = loadRegressionGatesFromFile("./gates.yaml");
-const evalRun = loadEvalRunFromFile("./results/latest.json");
+const gates = loadRegressionGatesFromFile('./gates.yaml');
+const evalRun = loadEvalRunFromFile('./results/latest.json');
 
-const engine = createGateEngine({ baselinePath: "./results/baseline.json" });
+const engine = createGateEngine({ baselinePath: './results/baseline.json' });
 const result = engine.evaluateGates(evalRun.metrics, gates, { evalRun });
 
 for (const gateResult of result.gateResults) {
-  console.log(`${gateResult.passed ? "PASS" : "FAIL"}: ${gateResult.gate.name}`);
+  console.log(`${gateResult.passed ? 'PASS' : 'FAIL'}: ${gateResult.gate.name}`);
 }
 ```
 

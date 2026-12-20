@@ -37,14 +37,18 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.30.0",
+    "@anthropic-ai/sdk": "^1.23.0",
     "@reaatech/classifier-evals": "workspace:*",
-    "openai": "^6.35.0"
+    "openai": "^7.79.0"
   },
   "devDependencies": {
     "@reaatech/classifier-evals-metrics": "workspace:*",
-    "tsup": "^8.4.0",
-    "typescript": "^5.8.3",
-    "vitest": "^4.1.8"
+    "tsup": "^9.0.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18.0",
+    "pnpm": ">=12.30.1"
   }
 }

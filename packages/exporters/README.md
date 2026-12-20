@@ -32,7 +32,7 @@ import {
   exportToHtml,
   exportToPhoenix,
   exportToLangfuse,
-} from "@reaatech/classifier-evals-exporters";
+} from '@reaatech/classifier-evals-exporters';
 
 // JSON export (PII-redacted by default)
 const jsonResult = exportToJson({ evalRun });
@@ -42,14 +42,14 @@ console.log(jsonResult.json);
 const htmlResult = exportToHtml(evalRun, {
   includeConfusionMatrix: true,
   includePerClassMetrics: true,
-  title: "Classifier v2 Evaluation",
+  title: 'Classifier v2 Evaluation',
 });
 console.log(htmlResult.html);
 
 // Phoenix trace export
 await exportToPhoenix({
   evalRun,
-  options: { endpoint: "http://localhost:6006", datasetName: "intent-classifier-v2" },
+  options: { endpoint: 'http://localhost:6006', datasetName: 'intent-classifier-v2' },
 });
 
 // Langfuse trace export
@@ -58,7 +58,7 @@ await exportToLangfuse({
   options: {
     publicKey: process.env.LANGFUSE_PUBLIC_KEY,
     secretKey: process.env.LANGFUSE_SECRET_KEY,
-    traceName: "classifier-evaluation",
+    traceName: 'classifier-evaluation',
   },
 });
 ```
@@ -79,11 +79,11 @@ const result = exportToJson({
 // result.json → string, result.success → boolean
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `includeSamples` | `boolean` | `false` | Include raw sample data (PII consideration) |
-| `includePerClass` | `boolean` | `true` | Include per-class breakdown |
-| `includeVisualizationData` | `boolean` | `false` | Include visualization-ready data |
+| Option                     | Type      | Default | Description                                 |
+| -------------------------- | --------- | ------- | ------------------------------------------- |
+| `includeSamples`           | `boolean` | `false` | Include raw sample data (PII consideration) |
+| `includePerClass`          | `boolean` | `true`  | Include per-class breakdown                 |
+| `includeVisualizationData` | `boolean` | `false` | Include visualization-ready data            |
 
 The JSON payload includes: `run_id`, `dataset_name`, `dataset_path`, `total_samples`, `duration_ms`, `started_at`, `completed_at`, `metrics`, `confusion_matrix`, `gate_results` (if present), judge summary (if judged), and redacted metadata.
 
@@ -95,15 +95,16 @@ Generates a self-contained interactive HTML report with inline SVG charts.
 
 ```typescript
 const report = exportToHtml(evalRun, {
-  includeConfusionMatrix: true,   // SVG heatmap (default: true)
-  includePerClassMetrics: true,   // Per-class metrics table (default: true)
+  includeConfusionMatrix: true, // SVG heatmap (default: true)
+  includePerClassMetrics: true, // Per-class metrics table (default: true)
   includeBaselineComparison: true, // Baseline comparison section (default: false)
-  includeJudgeAnalysis: true,     // LLM judge results section (default: true)
-  title: "My Evaluation Report",
+  includeJudgeAnalysis: true, // LLM judge results section (default: true)
+  title: 'My Evaluation Report',
 });
 ```
 
 The report includes:
+
 - **Header** — dataset name, run ID, total samples, duration, timestamps
 - **Metrics grid** — accuracy, macro/micro F1, precision, recall, MCC, Cohen's Kappa
 - **Confusion matrix** — SVG heatmap with color-coded cells and labels
@@ -123,15 +124,16 @@ Publishes evaluation results to an [Arize Phoenix](https://github.com/Arize-AI/p
 await exportToPhoenix({
   evalRun,
   options: {
-    endpoint: "http://localhost:6006",  // Phoenix endpoint (default)
-    datasetName: "intent-classifier",   // Dataset name in Phoenix (default: "classifier-evals")
+    endpoint: 'http://localhost:6006', // Phoenix endpoint (default)
+    datasetName: 'intent-classifier', // Dataset name in Phoenix (default: "classifier-evals")
     apiKey: process.env.PHOENIX_API_KEY, // Optional API key
-    metadata: { model: "v2", env: "staging" },
+    metadata: { model: 'v2', env: 'staging' },
   },
 });
 ```
 
 The export creates a single trace per eval run with one span containing:
+
 - **Dataset info** — name, path, total samples
 - **Full metrics** — all 14 `ClassificationMetrics` as span attributes
 - **Confusion matrix metadata** — labels array and class count
@@ -151,14 +153,15 @@ await exportToLangfuse({
   options: {
     publicKey: process.env.LANGFUSE_PUBLIC_KEY,
     secretKey: process.env.LANGFUSE_SECRET_KEY,
-    baseUrl: "https://cloud.langfuse.com",  // Default
-    traceName: "classifier-evaluation",       // Default
+    baseUrl: 'https://cloud.langfuse.com', // Default
+    traceName: 'classifier-evaluation', // Default
     sessionId: `eval-${Date.now()}`,
   },
 });
 ```
 
 The export creates a trace event with:
+
 - **Input** — dataset path, total samples
 - **Output** — full metrics, gate pass status
 - **Metadata** — duration, run ID, confusion matrix class count
@@ -170,19 +173,19 @@ Uses HTTP Basic Authentication with `publicKey:secretKey` over `fetch()` with a 
 ### Export Pipeline
 
 ```typescript
-import { createEvalRunFromSamples } from "@reaatech/classifier-evals-metrics";
-import { exportToJson, exportToHtml } from "@reaatech/classifier-evals-exporters";
+import { createEvalRunFromSamples } from '@reaatech/classifier-evals-metrics';
+import { exportToJson, exportToHtml } from '@reaatech/classifier-evals-exporters';
 
 // Build the eval run
-const evalRun = createEvalRunFromSamples({ datasetPath: "./test.csv", samples });
+const evalRun = createEvalRunFromSamples({ datasetPath: './test.csv', samples });
 
 // Export to JSON for CI artifacts
 const jsonResult = exportToJson({ evalRun });
-await fs.writeFile("results.json", jsonResult.json);
+await fs.writeFile('results.json', jsonResult.json);
 
 // Export to HTML for human review
-const htmlResult = exportToHtml(evalRun, { title: "Production Eval — v2.1.0" });
-await fs.writeFile("report.html", htmlResult.html);
+const htmlResult = exportToHtml(evalRun, { title: 'Production Eval — v2.1.0' });
+await fs.writeFile('report.html', htmlResult.html);
 ```
 
 ### PII-Safe Export

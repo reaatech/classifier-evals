@@ -46,11 +46,15 @@
     "@reaatech/classifier-evals-gates": "workspace:*",
     "@reaatech/classifier-evals-judge": "workspace:*",
     "@reaatech/classifier-evals-metrics": "workspace:*",
-    "commander": "^14.0.0"
+    "commander": "^15.1.0"
   },
   "devDependencies": {
-    "tsup": "^8.4.0",
-    "typescript": "^5.8.3",
-    "vitest": "^4.1.8"
+    "tsup": "^9.0.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18.0",
+    "pnpm": ">=12.30.1"
   }
 }

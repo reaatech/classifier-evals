@@ -34,18 +34,18 @@ import {
   buildConfusionMatrix,
   calculateAllMetrics,
   compareModels,
-} from "@reaatech/classifier-evals-metrics";
+} from '@reaatech/classifier-evals-metrics';
 
 const samples = [
-  { text: "Reset password", label: "account", predicted_label: "account", confidence: 0.95 },
-  { text: "Cancel sub", label: "billing", predicted_label: "account", confidence: 0.72 },
-  { text: "Where is order", label: "order", predicted_label: "order", confidence: 0.88 },
+  { text: 'Reset password', label: 'account', predicted_label: 'account', confidence: 0.95 },
+  { text: 'Cancel sub', label: 'billing', predicted_label: 'account', confidence: 0.72 },
+  { text: 'Where is order', label: 'order', predicted_label: 'order', confidence: 0.88 },
 ];
 
 // Build confusion matrix
 const cm = buildConfusionMatrix(samples);
-console.log(cm.labels);     // ["account", "billing", "order"]
-console.log(cm.per_class);  // Per-class precision, recall, F1, support
+console.log(cm.labels); // ["account", "billing", "order"]
+console.log(cm.per_class); // Per-class precision, recall, F1, support
 
 // Calculate all metrics at once
 const metrics = calculateAllMetrics(samples);
@@ -54,7 +54,7 @@ console.log(`Macro F1: ${(metrics.f1_macro * 100).toFixed(1)}%`);
 console.log(`MCC: ${metrics.matthews_correlation.toFixed(3)}`);
 
 // Compare two models
-const comparison = compareModels(baselineSamples, candidateSamples, "baseline", "candidate");
+const comparison = compareModels(baselineSamples, candidateSamples, 'baseline', 'candidate');
 console.log(`Accuracy diff: ${comparison.accuracy_difference.toFixed(3)}`);
 ```
 
@@ -78,7 +78,7 @@ const cm = buildConfusionMatrix(samples);
 Normalizes the matrix by row (true — shows recall per class), column (pred — shows precision per class), or overall (shows proportion of total).
 
 ```typescript
-const rowNormalized = normalizeConfusionMatrix(cm, "true");
+const rowNormalized = normalizeConfusionMatrix(cm, 'true');
 // rowNormalized[i][j] = proportion of true class i predicted as class j
 ```
 
@@ -121,22 +121,22 @@ Simple accuracy: `#correct / #total`.
 
 Calculates all 14 metrics in a single pass. Returns:
 
-| Metric | Description |
-|--------|-------------|
-| `accuracy` | Correct predictions / total |
-| `precision_macro` | Unweighted mean precision per class |
-| `recall_macro` | Unweighted mean recall per class |
-| `f1_macro` | Unweighted mean F1 per class |
-| `precision_micro` | Global precision (equals accuracy for multi-class) |
-| `recall_micro` | Global recall (equals accuracy for multi-class) |
-| `f1_micro` | Global F1 (equals accuracy for multi-class) |
-| `precision_weighted` | Per-class precision weighted by support |
-| `recall_weighted` | Per-class recall weighted by support |
-| `f1_weighted` | Per-class F1 weighted by support |
+| Metric                 | Description                                         |
+| ---------------------- | --------------------------------------------------- |
+| `accuracy`             | Correct predictions / total                         |
+| `precision_macro`      | Unweighted mean precision per class                 |
+| `recall_macro`         | Unweighted mean recall per class                    |
+| `f1_macro`             | Unweighted mean F1 per class                        |
+| `precision_micro`      | Global precision (equals accuracy for multi-class)  |
+| `recall_micro`         | Global recall (equals accuracy for multi-class)     |
+| `f1_micro`             | Global F1 (equals accuracy for multi-class)         |
+| `precision_weighted`   | Per-class precision weighted by support             |
+| `recall_weighted`      | Per-class recall weighted by support                |
+| `f1_weighted`          | Per-class F1 weighted by support                    |
 | `matthews_correlation` | MCC (Gorodkin 2004 generalized multi-class formula) |
-| `cohens_kappa` | Inter-rater agreement beyond chance |
-| `total_samples` | Number of samples |
-| `correct_predictions` | Number of correct predictions |
+| `cohens_kappa`         | Inter-rater agreement beyond chance                 |
+| `total_samples`        | Number of samples                                   |
+| `correct_predictions`  | Number of correct predictions                       |
 
 Individual metric functions are also exported: `calculatePrecisionMacro`, `calculateRecallMacro`, `calculateF1Macro`, `calculatePrecisionMicro`, `calculateRecallMicro`, `calculateF1Micro`, `calculatePrecisionWeighted`, `calculateRecallWeighted`, `calculateF1Weighted`, `calculateMCC`, `calculateCohensKappa`.
 
@@ -172,25 +172,25 @@ Builds a complete `EvalRun` from raw samples, computing the confusion matrix, al
 
 ```typescript
 const evalRun = createEvalRunFromSamples({
-  datasetPath: "./test-set.csv",
-  datasetName: "production-test",
+  datasetPath: './test-set.csv',
+  datasetName: 'production-test',
   samples,
   judgedResults,
   judgeCost: 12.34,
   gateResults,
-  metadata: { model: "v2", commit: "abc123" },
+  metadata: { model: 'v2', commit: 'abc123' },
 });
 ```
 
-| Option | Type | Description |
-|--------|------|-------------|
-| `datasetPath` | `string` | Source dataset path |
-| `datasetName` | `string` | Display name for the dataset |
-| `samples` | `ClassificationResult[]` | Classification results |
-| `judgedResults` | `JudgedResult[]` | LLM judge results |
-| `judgeCost` | `number` | Total LLM judge cost |
-| `gateResults` | `GateResult[]` | Gate evaluation results |
-| `metadata` | `Record<string, unknown>` | Additional metadata |
+| Option          | Type                      | Description                  |
+| --------------- | ------------------------- | ---------------------------- |
+| `datasetPath`   | `string`                  | Source dataset path          |
+| `datasetName`   | `string`                  | Display name for the dataset |
+| `samples`       | `ClassificationResult[]`  | Classification results       |
+| `judgedResults` | `JudgedResult[]`          | LLM judge results            |
+| `judgeCost`     | `number`                  | Total LLM judge cost         |
+| `gateResults`   | `GateResult[]`            | Gate evaluation results      |
+| `metadata`      | `Record<string, unknown>` | Additional metadata          |
 
 The returned `EvalRun` includes `distribution_metrics` in its metadata: `unknown_rate`, `label_cardinality`, and `prediction_cardinality`.
 
@@ -211,10 +211,10 @@ Generates normalized data for cluster heatmap visualization.
 ## Usage Pattern
 
 ```typescript
-import { buildConfusionMatrix, calculateAllMetrics } from "@reaatech/classifier-evals-metrics";
-import { loadDataset } from "@reaatech/classifier-evals-dataset";
+import { buildConfusionMatrix, calculateAllMetrics } from '@reaatech/classifier-evals-metrics';
+import { loadDataset } from '@reaatech/classifier-evals-dataset';
 
-const dataset = await loadDataset("./data/classifications.csv");
+const dataset = await loadDataset('./data/classifications.csv');
 const cm = buildConfusionMatrix(dataset.samples);
 const metrics = calculateAllMetrics(dataset.samples);
 

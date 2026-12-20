@@ -32,7 +32,10 @@ const gates = loadRegressionGatesFromFile('gates.yaml');
 const result = engine.evaluateGates(metrics, gates, { evalRun });
 
 if (!result.passed) {
-  console.error('Gate failures:', result.gateResults.filter(g => !g.passed));
+  console.error(
+    'Gate failures:',
+    result.gateResults.filter((g) => !g.passed),
+  );
   process.exit(1);
 }
 ```
@@ -96,11 +99,11 @@ classifier-evals gates --results results.json --gates gates.yaml --format junit
 
 ## Gate Types
 
-| Type | Description |
-|------|-------------|
-| `threshold` | Simple threshold on a metric (e.g., `accuracy >= 0.85`) |
-| `baseline-comparison` | Compare against baseline EvalRun with per-class regression limits |
-| `distribution` | Check distribution properties (`unknown_rate`, `label_cardinality`, etc.) |
+| Type                  | Description                                                               |
+| --------------------- | ------------------------------------------------------------------------- |
+| `threshold`           | Simple threshold on a metric (e.g., `accuracy >= 0.85`)                   |
+| `baseline-comparison` | Compare against baseline EvalRun with per-class regression limits         |
+| `distribution`        | Check distribution properties (`unknown_rate`, `label_cardinality`, etc.) |
 
 ## Supported Metrics
 

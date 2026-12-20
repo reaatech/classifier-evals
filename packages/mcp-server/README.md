@@ -37,7 +37,7 @@ npx @reaatech/classifier-evals-mcp-server
 ### As a Library
 
 ```typescript
-import { startMCPServer } from "@reaatech/classifier-evals-mcp-server";
+import { startMCPServer } from '@reaatech/classifier-evals-mcp-server';
 
 // Start the MCP server programmatically
 await startMCPServer();
@@ -61,12 +61,12 @@ Execute a full evaluation pipeline on a dataset.
 }
 ```
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `dataset_path` | `string` | Yes | Path to the dataset file (CSV, JSON, JSONL) |
-| `predictions` | `object[]` | No | Array of prediction objects with `text`, `label`, `predicted_label`, `confidence` |
-| `metrics` | `string[]` | No | Metrics to calculate |
-| `output_format` | `"json" \| "html"` | No | Output format |
+| Parameter       | Type               | Required | Description                                                                       |
+| --------------- | ------------------ | -------- | --------------------------------------------------------------------------------- |
+| `dataset_path`  | `string`           | Yes      | Path to the dataset file (CSV, JSON, JSONL)                                       |
+| `predictions`   | `object[]`         | No       | Array of prediction objects with `text`, `label`, `predicted_label`, `confidence` |
+| `metrics`       | `string[]`         | No       | Metrics to calculate                                                              |
+| `output_format` | `"json" \| "html"` | No       | Output format                                                                     |
 
 If `predictions` is provided, those samples are used directly. Otherwise, the dataset is loaded from `dataset_path` and its samples are used.
 
@@ -85,11 +85,11 @@ Evaluate regression gates against evaluation results for CI.
 }
 ```
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `eval_results` | `string \| EvalRun` | Yes | Path to evaluation results JSON or inline EvalRun object |
-| `gate_config` | `string \| RegressionGate[]` | Yes | Path to gate YAML config or inline gate definitions |
-| `baseline_results` | `string` | No | Path to baseline results for comparison gates |
+| Parameter          | Type                         | Required | Description                                              |
+| ------------------ | ---------------------------- | -------- | -------------------------------------------------------- |
+| `eval_results`     | `string \| EvalRun`          | Yes      | Path to evaluation results JSON or inline EvalRun object |
+| `gate_config`      | `string \| RegressionGate[]` | Yes      | Path to gate YAML config or inline gate definitions      |
+| `baseline_results` | `string`                     | No       | Path to baseline results for comparison gates            |
 
 Returns a pass/fail summary with individual gate results.
 
@@ -107,10 +107,10 @@ Compare two model evaluation results with statistical significance.
 }
 ```
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `baseline_results` | `string` | Yes | Path to baseline model results |
-| `candidate_results` | `string` | Yes | Path to candidate model results |
+| Parameter           | Type     | Required | Description                     |
+| ------------------- | -------- | -------- | ------------------------------- |
+| `baseline_results`  | `string` | Yes      | Path to baseline model results  |
+| `candidate_results` | `string` | Yes      | Path to candidate model results |
 
 Returns accuracy difference, p-value, significance flag, effect size, and per-class F1 comparison.
 
@@ -123,21 +123,25 @@ Run LLM-as-judge on samples with cost tracking and consensus voting.
   "name": "llm_judge",
   "arguments": {
     "samples": [
-      { "text": "Reset my password", "label": "password_reset", "predicted_label": "password_reset" }
+      {
+        "text": "Reset my password",
+        "label": "password_reset",
+        "predicted_label": "password_reset"
+      }
     ],
     "judge_model": "claude-opus",
     "consensus_count": 3,
-    "budget_limit": 10.00
+    "budget_limit": 10.0
   }
 }
 ```
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `samples` | `object[]` | Yes | Array of samples to judge |
-| `judge_model` | `string` | Yes | LLM model to use for judging |
-| `consensus_count` | `number` | No | Number of judges for consensus (default: 1) |
-| `budget_limit` | `number` | No | Maximum budget in USD |
+| Parameter         | Type       | Required | Description                                 |
+| ----------------- | ---------- | -------- | ------------------------------------------- |
+| `samples`         | `object[]` | Yes      | Array of samples to judge                   |
+| `judge_model`     | `string`   | Yes      | LLM model to use for judging                |
+| `consensus_count` | `number`   | No       | Number of judges for consensus (default: 1) |
+| `budget_limit`    | `number`   | No       | Maximum budget in USD                       |
 
 ### `generate_report`
 
@@ -153,10 +157,10 @@ Generate a JSON or HTML report from evaluation results.
 }
 ```
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `eval_results` | `string` | Yes | Path to evaluation results JSON |
-| `format` | `"json" \| "html"` | No | Report format (default: json) |
+| Parameter      | Type               | Required | Description                     |
+| -------------- | ------------------ | -------- | ------------------------------- |
+| `eval_results` | `string`           | Yes      | Path to evaluation results JSON |
+| `format`       | `"json" \| "html"` | No       | Report format (default: json)   |
 
 ## Configuration
 
@@ -206,7 +210,7 @@ confidence_threshold: 0.9
 ### Headless Evaluation Pipeline
 
 ```typescript
-import { startMCPServer } from "@reaatech/classifier-evals-mcp-server";
+import { startMCPServer } from '@reaatech/classifier-evals-mcp-server';
 
 // The server handles tool dispatch automatically
 // Clients connect via stdio and call:

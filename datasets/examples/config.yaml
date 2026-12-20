@@ -3,8 +3,8 @@
 
 # Dataset configuration
 dataset:
-  path: "datasets/test-set.csv"  # Path to your evaluation dataset
-  format: "csv"                   # csv, json, jsonl, or parquet
+  path: "datasets/test-set.csv" # Path to your evaluation dataset
+  format: "csv" # csv, json, jsonl, or parquet
   text_column: "text"
   label_column: "label"
   predicted_label_column: "predicted_label"
@@ -23,7 +23,7 @@ metrics:
 
 # LLM-as-Judge configuration (optional)
 judge:
-  enabled: false  # Set to true to enable LLM judging
+  enabled: false # Set to true to enable LLM judging
   model: "claude-opus"
   prompt_template: "classification-eval"
   consensus_count: 1
@@ -74,4 +74,4 @@ export:
 # Observability
 observability:
   log_level: "info"
-  otel_endpoint: ""  # Set to enable OpenTelemetry export
+  otel_endpoint: "" # Set to enable OpenTelemetry export

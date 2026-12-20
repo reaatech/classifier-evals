@@ -45,12 +45,12 @@ Run a full classifier evaluation against a dataset.
 classifier-evals eval --dataset test-set.csv [options]
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `--dataset` | `string` | (required) | Path to dataset file (CSV, JSON, JSONL) |
-| `--format` | `"json" \| "html"` | `"json"` | Output format |
-| `--output` | `string` | — | Output file path (writes to stdout if omitted) |
-| `--name` | `string` | — | Dataset display name (defaults to filename) |
+| Option      | Type               | Default    | Description                                    |
+| ----------- | ------------------ | ---------- | ---------------------------------------------- |
+| `--dataset` | `string`           | (required) | Path to dataset file (CSV, JSON, JSONL)        |
+| `--format`  | `"json" \| "html"` | `"json"`   | Output format                                  |
+| `--output`  | `string`           | —          | Output file path (writes to stdout if omitted) |
+| `--name`    | `string`           | —          | Dataset display name (defaults to filename)    |
 
 Loads the dataset, computes the confusion matrix and all 14 classification metrics, builds an `EvalRun`, and exports the results.
 
@@ -62,11 +62,11 @@ Compare two model evaluation results with statistical significance.
 classifier-evals compare --baseline results/v1.json --candidate results/v2.json
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `--baseline` | `string` | (required) | Path to baseline evaluation results JSON |
-| `--candidate` | `string` | (required) | Path to candidate evaluation results JSON |
-| `--output` | `string` | — | Output file path (writes to stdout if omitted) |
+| Option        | Type     | Default    | Description                                    |
+| ------------- | -------- | ---------- | ---------------------------------------------- |
+| `--baseline`  | `string` | (required) | Path to baseline evaluation results JSON       |
+| `--candidate` | `string` | (required) | Path to candidate evaluation results JSON      |
+| `--output`    | `string` | —          | Output file path (writes to stdout if omitted) |
 
 Computes accuracy difference, McNemar's test p-value, Cohen's d effect size, and per-class F1 comparison.
 
@@ -78,13 +78,13 @@ Evaluate regression gates against evaluation results.
 classifier-evals gates --results results/latest.json --gates gates.yaml [options]
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `--results` | `string` | (required) | Path to evaluation results JSON |
-| `--gates` | `string` | (required) | Path to gate configuration YAML |
-| `--baseline` | `string` | — | Path to baseline results for comparison gates |
-| `--output` | `string` | — | Output file path |
-| `--format` | `"text" \| "junit"` | `"text"` | Output format (text or JUnit XML) |
+| Option       | Type                | Default    | Description                                   |
+| ------------ | ------------------- | ---------- | --------------------------------------------- |
+| `--results`  | `string`            | (required) | Path to evaluation results JSON               |
+| `--gates`    | `string`            | (required) | Path to gate configuration YAML               |
+| `--baseline` | `string`            | —          | Path to baseline results for comparison gates |
+| `--output`   | `string`            | —          | Output file path                              |
+| `--format`   | `"text" \| "junit"` | `"text"`   | Output format (text or JUnit XML)             |
 
 Exits with code 1 if any gate fails, 0 if all pass. Suitable for CI pipelines.
 
@@ -96,14 +96,14 @@ Run LLM-as-judge on samples with cost tracking.
 classifier-evals judge --dataset test-set.csv --model claude-opus [options]
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `--dataset` | `string` | (required) | Path to dataset file |
-| `--model` | `string` | (required) | LLM model for judging |
-| `--consensus` | `number` | `1` | Number of judges for consensus voting |
-| `--budget` | `number` | `50.00` | Maximum budget in USD |
-| `--template` | `string` | `"classification-eval"` | Prompt template name |
-| `--output` | `string` | — | Output file path |
+| Option        | Type     | Default                 | Description                           |
+| ------------- | -------- | ----------------------- | ------------------------------------- |
+| `--dataset`   | `string` | (required)              | Path to dataset file                  |
+| `--model`     | `string` | (required)              | LLM model for judging                 |
+| `--consensus` | `number` | `1`                     | Number of judges for consensus voting |
+| `--budget`    | `number` | `50.00`                 | Maximum budget in USD                 |
+| `--template`  | `string` | `"classification-eval"` | Prompt template name                  |
+| `--output`    | `string` | —                       | Output file path                      |
 
 Evaluates each sample, applies consensus voting if `--consensus > 1`, tracks costs in real-time, and exports the judged results.
 
@@ -115,13 +115,13 @@ Generate a report from evaluation results.
 classifier-evals export --results results/latest.json --format html --output report.html
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `--results` | `string` | (required) | Path to evaluation results JSON |
-| `--format` | `"json" \| "html"` | `"json"` | Report format |
-| `--output` | `string` | — | Output file path |
-| `--phoenix` | `string` | — | Phoenix endpoint URL |
-| `--langfuse` | — | — | Export to Langfuse (uses env vars for auth) |
+| Option       | Type               | Default    | Description                                 |
+| ------------ | ------------------ | ---------- | ------------------------------------------- |
+| `--results`  | `string`           | (required) | Path to evaluation results JSON             |
+| `--format`   | `"json" \| "html"` | `"json"`   | Report format                               |
+| `--output`   | `string`           | —          | Output file path                            |
+| `--phoenix`  | `string`           | —          | Phoenix endpoint URL                        |
+| `--langfuse` | —                  | —          | Export to Langfuse (uses env vars for auth) |
 
 Supports HTML reports with inline SVGs, JSON output, Phoenix traces, and Langfuse ingestion.
 
@@ -144,7 +144,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'pnpm'
+          cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
 
@@ -173,11 +173,11 @@ jobs:
 
 ### Exit Codes
 
-| Code | Meaning |
-|------|---------|
-| `0` | Success — all gates passed, or comparison completed |
-| `1` | Gate failure — one or more regression gates did not pass |
-| `2` | Error — invalid arguments, missing files, or runtime error |
+| Code | Meaning                                                    |
+| ---- | ---------------------------------------------------------- |
+| `0`  | Success — all gates passed, or comparison completed        |
+| `1`  | Gate failure — one or more regression gates did not pass   |
+| `2`  | Error — invalid arguments, missing files, or runtime error |
 
 ## Usage Patterns
 
